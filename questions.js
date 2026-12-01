@@ -1,0 +1,66 @@
+// Edit freely. Format: ["Question", ["hint keyword", ...]]. Add new questions anytime; seen-progress is kept.
+window.QUESTIONS=[
+{id:"java",name:"Java core",qs:[
+["How does HashMap work internally, and how is ConcurrentHashMap different?",["hashing","buckets","treeification","CAS / bin locking","batch processing"]],
+["Explain the equals() and hashCode() contract. What breaks if you override only one?",["HashMap keys","collisions","OOP"]],
+["Why is String immutable? What is the String pool?",["thread safety","caching","hashCode reuse"]],
+["Checked vs unchecked exceptions: when do you create a custom exception?",["custom exception handling","structured error payloads","REST APIs"]],
+["How does garbage collection work? How would you investigate a memory leak?",["heap generations","log analysis","RCA","99.8% uptime"]],
+["Why use ExecutorService instead of creating threads manually? How do you size a pool?",["background executor threads","worker pools","CPU vs IO bound","image processing service"]],
+["synchronized vs ReentrantLock vs volatile: when to use each?",["visibility","atomicity","concurrent load"]],
+["Future vs CompletableFuture. How do you chain async work?",["async processing","non-blocking HTTP threads"]],
+["map vs flatMap in Streams. When are streams a bad idea?",["Java 8+","clean code","batch processing"]],
+["Which OOP principles and design patterns have you used in real code?",["OOP design patterns","REST integrations","clean code"]],
+["Interface vs abstract class. What do default methods solve?",["OOP","backward compatibility"]],
+["ArrayList vs LinkedList. What is a fail-fast iterator?",["ConcurrentModificationException","time complexity"]],
+["How do you design an immutable class in Java?",["final fields","defensive copies","thread safety"]],
+["What Java 17 features do you find useful day to day?",["records","sealed classes","text blocks","switch expressions"]]
+]},
+{id:"backend",name:"Spring Boot, SQL and backend",qs:[
+["How does dependency injection work in Spring? Explain bean scopes and lifecycle.",["Spring Boot","@Service / @Repository","singleton scope"]],
+["How does Spring Boot auto-configuration work?",["starters","@Conditional","application.properties"]],
+["Explain @Transactional: propagation, isolation, rollback rules.",["ACID","job status tracking","Spring Data JPA"]],
+["What is the N+1 problem in JPA and how do you fix it?",["Spring Data JPA","fetch join","25% latency reduction"]],
+["Lazy vs eager fetching: trade-offs?",["JPA","LazyInitializationException","DTO projection"]],
+["When does a database index help, and when does it hurt?",["index tuning","concurrent load","PostgreSQL","25% query optimization"]],
+["Explain ACID and transaction isolation levels.",["PostgreSQL","dirty / phantom reads","relational modeling"]],
+["Normalization vs denormalization: how did you decide for your schemas?",["normalized schemas","metadata integrity","job status table"]],
+["What makes a REST API well designed? Idempotency, status codes, versioning?",["REST APIs","Postman","payload validation"]],
+["How do you handle exceptions globally and validate requests in Spring?",["@ControllerAdvice","request body validation","structured error payloads"]],
+["Walk through JWT authentication in Spring Security.",["JWT","token-based auth","filter chain","stateless"]],
+["Microservices: sync vs async communication, and how do you handle failures?",["Microservices","decoupled workers","retries","timeouts"]],
+["Explain Docker image vs container. How would you containerize a Spring Boot app?",["Docker","environment parity","Gradle build"]],
+["@Async, thread pools, or a message queue: how do you choose?",["background threads","non-blocking","Kafka / RabbitMQ","job status"]],
+["How do you optimize slow queries and large batch processing?",["SQL / SOQL refactoring","batch processing","25% latency reduction"]],
+["How do you test backend code? Unit vs integration, mocking.",["90%+ unit test coverage","Postman","sandbox releases"]],
+["Explain a CI/CD pipeline you have worked with.",["Git, GitHub","merge requests","automated deployment"]]
+]},
+{id:"projects",name:"My projects and experience",qs:[
+["Walk me through the architecture of your Async Image Processing service.",["Spring Boot","executor threads","worker pools","PostgreSQL","Docker"]],
+["Why process images off the HTTP thread? What goes wrong otherwise?",["thread starvation","compute-heavy","non-blocking","job status"]],
+["How do you track job status and recover from failed jobs?",["status lifecycle","ACID transactions","retries","metadata integrity"]],
+["How would you scale that service to millions of jobs?",["message queue","horizontal scaling","S3 storage","index tuning","worker pools"]],
+["How did you design the schema and indexes for job tracking?",["Spring Data JPA","normalized schema","index tuning","concurrent load"]],
+["How are you adding JWT to that project, and what are the pitfalls?",["JWT","token expiry","filter chain","password hashing"]],
+["How exactly did you reduce query latency by 25% at Accenture?",["relational query refactoring","SQL / SOQL","transaction overhead","before/after metrics"]],
+["Describe a production issue where you did the root-cause analysis.",["log analysis","RCA","99.8% uptime","bug fix"]],
+["Tell me about the REST integrations you built and how you validated them.",["internal REST APIs","Postman","OOP patterns","sandbox and production releases"]],
+["How do you keep 90%+ unit test coverage on every patch?",["unit tests","merge requests","CI/CD","code review"]],
+["Hanuman Chalisa app: what were the hardest technical problems?",["35,000+ downloads","4.8 rating","audio low latency","multi-language","Android API levels"]],
+["What did you build during your Full Stack internship, and how did you use AWS?",["React.js","Node.js","EC2, S3, Lambda","Docker","Postman"]],
+["Pick a LeetCode problem you solved and explain your approach.",["250+ problems","dynamic programming","time and space complexity","optimization"]]
+]},
+{id:"hr",name:"HR and behavioral",qs:[
+["Tell me about yourself.",["Java backend engineer","Accenture since Oct 2023","Spring Boot, REST, PostgreSQL","MCA 8.5","35,000+ app downloads","async service project"]],
+["Why do you want to leave your current role?",["support to product engineering","design ownership","scale and depth","growth"]],
+["What is your biggest professional achievement?",["25% latency reduction","99.8% uptime","35,000+ downloads","90%+ coverage"]],
+["Tell me about a time you worked under pressure.",["rotational shifts","production incident","RCA","clear communication"]],
+["Describe a disagreement with a teammate and how you resolved it.",["listen first","data over opinion","merge request review","outcome"]],
+["What are your strengths and weaknesses?",["backend problem solving","clean code","weakness plus fix"]],
+["Why this company and this role?",["research the product","Java / Spring stack","scale","what you will contribute"]],
+["Where do you see yourself in five years?",["senior backend engineer","system design depth","mentoring","ownership"]],
+["Tell me about something you learned quickly.",["Android app solo","React / Node internship","AWS","Spring Boot async design"]],
+["How do you prioritize multiple tasks and deadlines?",["urgency vs impact","ticket triage","communicate early","handoffs between shifts"]],
+["Do you have any questions for us?",["team and tech stack","on-call and deployment process","growth path","how success is measured"]]
+]}
+];
