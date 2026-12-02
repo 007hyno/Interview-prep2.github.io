@@ -1,7 +1,7 @@
 (function(){
 const KEY='interview-practice-seen-v1',app=document.getElementById('app');
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const cats=window.QUESTIONS.map(c=>({...c,qs:c.qs.map(([q,h])=>({id:hash(q),q,h:h||[]}))}));
+const cats=window.QUESTIONS.map(c=>({...c,qs:c.qs.map(([q,h,a])=>({id:hash(q),q,h:h||[],a:a||''}))}));
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
 let seen=load(),cur=null;
@@ -25,9 +25,9 @@ function next(){
   const n=seen[cur.id].length,t=cur.qs.length;
   el(`<div class="top"><button class="link" id="back">← All sections</button><span>${cur.name} · ${n} of ${t}</span></div>
   <div class="q">${esc(q.q)}</div>
-  ${q.h.length?`<details id="hint"><summary>Hint</summary><div class="kw">${q.h.map(k=>`<span>${esc(k)}</span>`).join('')}</div></details>`:''}
+  ${q.h.length?`<details id="hint"><summary>Hint</summary><div class="kw">${q.h.map(k=>`<span>${esc(k)}</span>`).join('')}</div>${q.a?`<details class="full" id="full"><summary>Full answer</summary><div class="ans">${esc(q.a)}</div></details>`:''}</details>`:''}
   <button class="next" id="next">Next question</button>
-  <div class="keys">Enter or → next · H hint</div>`);
+  <div class="keys">Enter or → next · H hint · A full answer</div>`);
   document.getElementById('back').onclick=home;
   document.getElementById('next').onclick=next;
 }
@@ -42,6 +42,7 @@ document.addEventListener('keydown',e=>{
   if(!cur)return;
   const h=document.getElementById('hint'),nx=document.getElementById('next');
   if((e.key==='Enter'||e.key==='ArrowRight')&&nx&&document.activeElement.tagName!=='SUMMARY'){e.preventDefault();next()}
+  else if((e.key==='a'||e.key==='A')&&h&&h.open&&document.getElementById('full'))document.getElementById('full').open=!document.getElementById('full').open;
   else if((e.key==='h'||e.key==='H')&&h)h.open=!h.open;
 });
 home();
